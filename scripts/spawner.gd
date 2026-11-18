@@ -38,6 +38,6 @@ func amount(number : int = 1):
 
 func _on_timer_timeout() -> void:
 	second += 1
-	# Cada `spawn_interval` segundos sale 1 enemigo, más 1 extra por cada minuto jugado
+	#Every spawn_interval seconds spawn 1 enemy, plus 1 extra per minute played
 	if second % spawn_interval == 0:
 		amount(1 + minute)

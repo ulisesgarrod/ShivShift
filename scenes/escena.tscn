@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://ce4k1xusswwlq" path="res://scenes/player.tscn" id="1_aa26p"]
 [ext_resource type="PackedScene" uid="uid://b23k3egejgeoq" path="res://scenes/enemy_spawner.tscn" id="1_ji8w1"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="3_hud"]
 
 [node name="escena" type="Node2D" unique_id=96645501]
 
@@ -12,12 +13,5 @@ player = NodePath("../Player")
 [node name="Player" parent="." unique_id=1041187817 instance=ExtResource("1_aa26p")]
 position = Vector2(623, 299)
 
-[node name="ChargeBar" type="ProgressBar" parent="Player" unique_id=302426614]
-offset_left = 13.0
-offset_top = -31.0
-offset_right = 17.0
-offset_bottom = -4.0
-max_value = 1.0
-fill_mode = 3
-show_percentage = false
-metadata/_edit_use_anchors_ = true
+[node name="HUD" parent="." node_paths=PackedStringArray("player") instance=ExtResource("3_hud")]
+player = NodePath("../Player")

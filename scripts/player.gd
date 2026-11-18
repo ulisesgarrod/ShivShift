@@ -16,6 +16,11 @@ var charge_timer : float = 0.0
 
 var hit_enemies : Array = [] #Enemies hit by the current dash
 
+signal xp_changed(xp: float, xp_to_level: float, level: int)
+var level : int = 1
+var xp : float = 0
+var xp_to_level : float = 10 #XP needed for the next level
+
 func _physics_process(_delta: float) -> void:
 	if is_charging == true: #Charge state
 		velocity = Vector2.ZERO
@@ -65,3 +70,15 @@ func deal_dash_damage() -> void:
 
 func update_charge_bar() -> void:
 	$ChargeBar.value = clampf(charge_timer / charge_duration, 0.0, 1.0)
+
+func gain_xp(amount: float) -> void:
+	xp += amount
+	while xp >= xp_to_level:
+		xp -= xp_to_level
+		level_up()
+	xp_changed.emit(xp, xp_to_level, level)
+
+func level_up() -> void:
+	level += 1
+	xp_to_level = round(xp_to_level * 1.5) #Each level needs more XP
+	#TODO: level up rewards

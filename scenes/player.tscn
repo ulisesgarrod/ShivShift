@@ -8,6 +8,12 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dash"]
 size = Vector2(30, 30)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_chargebg"]
+bg_color = Color(0.1, 0.1, 0.1, 0.8)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_chargefill"]
+bg_color = Color(1, 0.8, 0.2, 1)
+
 [node name="Player" type="CharacterBody2D" unique_id=1041187817]
 motion_mode = 1
 script = ExtResource("1_3vyb7")
@@ -24,3 +30,15 @@ collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DashHitbox" unique_id=802746319]
 shape = SubResource("RectangleShape2D_dash")
+
+[node name="ChargeBar" type="ProgressBar" parent="." unique_id=302426614]
+visible = false
+z_index = 1
+offset_left = -12.0
+offset_top = -18.0
+offset_right = 12.0
+offset_bottom = -14.0
+theme_override_styles/background = SubResource("StyleBoxFlat_chargebg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_chargefill")
+max_value = 1.0
+show_percentage = false
