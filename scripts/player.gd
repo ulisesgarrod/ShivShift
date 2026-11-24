@@ -8,11 +8,17 @@ var is_dashing = false
 var dash_speed : float = 500
 var dash_duration : float = 0.2
 var dash_timer : float = 0.0
+var base_dash_damage : float = 1
 var dash_damage : float = 1
+var perfect_dash_bonus: float = 2
 
 var is_charging = false
 var charge_duration : float = 0.5
 var charge_timer : float = 0.0
+var charge_load : float = 0.0
+var perfect_charge_min : float = 0.7
+var perfect_charge_max : float = 0.9
+var is_perfect_dash: bool = false
 
 var hit_enemies : Array = [] #Enemies hit by the current dash
 
@@ -40,6 +46,7 @@ func _physics_process(_delta: float) -> void:
 		deal_dash_damage()
 		if (dash_timer) <= 0:
 			is_dashing = false
+			is_perfect_dash = false 
 			hit_enemies.clear()
 	else: #Normal state
 		velocity = Input.get_vector("left", "right", "up", "down") * speed
@@ -58,8 +65,13 @@ func charge() -> void:
 func execute_dash(timer: float) -> void:
 	is_charging = false
 	is_dashing = true
-	var charge_load = clampf(timer / charge_duration, 0.0, 1.0) #Turning the charged time into a value between 0 and 1
+	charge_load = clampf(timer / charge_duration, 0.0, 1.0) #Turning the charged time into a value between 0 and 1
 	dash_timer = dash_duration * maxf(charge_load, 0.3) #Max between charge_load and the minimun duration
+	is_perfect_dash = charge_load >= perfect_charge_min && charge_load <= perfect_charge_max 
+	if is_perfect_dash:
+		dash_damage = perfect_dash_bonus*base_dash_damage
+	else:
+		dash_damage = base_dash_damage
 	$ChargeBar.visible = false
 
 func deal_dash_damage() -> void:
@@ -69,7 +81,12 @@ func deal_dash_damage() -> void:
 			body.take_damage(dash_damage)
 
 func update_charge_bar() -> void:
-	$ChargeBar.value = clampf(charge_timer / charge_duration, 0.0, 1.0)
+	charge_load = clampf(charge_timer / charge_duration, 0.0, 1.0)
+	$ChargeBar.value = charge_load
+	if charge_load >= perfect_charge_min and charge_load <= perfect_charge_max:
+		$ChargeBar.modulate = Color.GREEN
+	else:
+		$ChargeBar.modulate = Color.WHITE
 
 func gain_xp(amount: float) -> void:
 	xp += amount

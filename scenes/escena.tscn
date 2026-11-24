@@ -13,5 +13,5 @@ player = NodePath("../Player")
 [node name="Player" parent="." unique_id=1041187817 instance=ExtResource("1_aa26p")]
 position = Vector2(623, 299)
 
-[node name="HUD" parent="." node_paths=PackedStringArray("player") instance=ExtResource("3_hud")]
+[node name="HUD" parent="." unique_id=488101314 node_paths=PackedStringArray("player") instance=ExtResource("3_hud")]
 player = NodePath("../Player")
