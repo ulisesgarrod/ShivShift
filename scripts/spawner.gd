@@ -3,8 +3,13 @@ extends Node2D
 @export var player : CharacterBody2D
 @export var enemy : PackedScene
 
-@export var distance : float = 550
+@export var distance : float = 700 #Just outside the screen, now that the camera follows the player
 @export var spawn_interval : int = 1
+
+@export var wave_interval : int = 2 #Minutes between waves
+@export var wave_size : int = 30 #Enemies in the first wave
+@export var wave_growth : int = 10 #Extra enemies added to each next wave
+@export var wave_duration : float = 15 #Seconds it takes to spawn the whole wave
 
 var minute : int:
 	set(value):
@@ -41,3 +46,16 @@ func _on_timer_timeout() -> void:
 	#Every spawn_interval seconds spawn 1 enemy, plus 1 extra per minute played
 	if second % spawn_interval == 0:
 		amount(1 + minute)
+	#Wave every wave_interval minutes, right when the minute changes
+	if second == 0 and minute % wave_interval == 0:
+		@warning_ignore("integer_division")
+		var wave_number = minute / wave_interval
+		spawn_wave(wave_size + wave_growth * (wave_number - 1))
+
+
+func spawn_wave(number : int) -> void:
+	#Spread the wave over wave_duration seconds instead of spawning it all at once
+	var delay = wave_duration / number
+	for i in range(number):
+		spawn(get_random_position())
+		await get_tree().create_timer(delay, false).timeout

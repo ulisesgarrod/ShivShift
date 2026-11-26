@@ -1,0 +1,15 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/upgrades/fire_trail_boost.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fire.svg" id="2_icon"]
+[ext_resource type="Resource" path="res://resources/upgrades/fire_trail.tres" id="3_requires"]
+
+[resource]
+script = ExtResource("1_script")
+name = "Fire Trail: Longevity"
+description = "Your fire trail lasts longer."
+icon = ExtResource("2_icon")
+requires = ExtResource("3_requires")
+weight = 1.0
+damage_percent = 0.0
+lifetime_percent = 25.0

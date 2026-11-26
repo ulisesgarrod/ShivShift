@@ -1,0 +1,8 @@
+Pixel Fire Asset Pack v1.2 by devkidd
+https://devkidd.itch.io/pixel-fire-asset-pack
+
+Free to use in any project, personal or commercial.
+Attribution appreciated but not required.
+Do not sell these assets as they are, even if modified.
+
+Used: red floored fire, groups 4-1, 4-4, 5-1, 6-3 (8 frames of 32x48 each).

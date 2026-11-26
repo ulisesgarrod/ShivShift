@@ -3,8 +3,20 @@
 [ext_resource type="PackedScene" uid="uid://ce4k1xusswwlq" path="res://scenes/player.tscn" id="1_aa26p"]
 [ext_resource type="PackedScene" uid="uid://b23k3egejgeoq" path="res://scenes/enemy_spawner.tscn" id="1_ji8w1"]
 [ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="3_hud"]
+[ext_resource type="PackedScene" path="res://scenes/map.tscn" id="10_map"]
+[ext_resource type="PackedScene" path="res://scenes/level_up_screen.tscn" id="4_lvlup"]
+[ext_resource type="Script" path="res://scripts/upgrade.gd" id="5_upgrade"]
+[ext_resource type="Resource" path="res://resources/upgrades/fire_trail.tres" id="6_fire"]
+[ext_resource type="Resource" path="res://resources/upgrades/fire_intensity.tres" id="7_fire_intensity"]
+[ext_resource type="Resource" path="res://resources/upgrades/fire_longevity.tres" id="8_fire_longevity"]
+[ext_resource type="Resource" path="res://resources/upgrades/fire_inferno.tres" id="9_fire_inferno"]
+[ext_resource type="Resource" path="res://resources/upgrades/damage_up.tres" id="11_damage_up"]
+[ext_resource type="Resource" path="res://resources/upgrades/speed_up.tres" id="12_speed_up"]
 
 [node name="escena" type="Node2D" unique_id=96645501]
+
+[node name="Map" parent="." node_paths=PackedStringArray("target") instance=ExtResource("10_map")]
+target = NodePath("../Player")
 
 [node name="EnemySpawner" parent="." unique_id=1826577877 node_paths=PackedStringArray("player") instance=ExtResource("1_ji8w1")]
 position = Vector2(1101, -9)
@@ -15,3 +27,7 @@ position = Vector2(623, 299)
 
 [node name="HUD" parent="." unique_id=488101314 node_paths=PackedStringArray("player") instance=ExtResource("3_hud")]
 player = NodePath("../Player")
+
+[node name="LevelUpScreen" parent="." node_paths=PackedStringArray("player") instance=ExtResource("4_lvlup")]
+player = NodePath("../Player")
+upgrade_pool = Array[ExtResource("5_upgrade")]([ExtResource("6_fire"), ExtResource("7_fire_intensity"), ExtResource("8_fire_longevity"), ExtResource("9_fire_inferno"), ExtResource("11_damage_up"), ExtResource("12_speed_up")])

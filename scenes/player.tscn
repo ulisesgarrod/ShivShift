@@ -42,3 +42,7 @@ theme_override_styles/background = SubResource("StyleBoxFlat_chargebg")
 theme_override_styles/fill = SubResource("StyleBoxFlat_chargefill")
 max_value = 1.0
 show_percentage = false
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1188440211]
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0

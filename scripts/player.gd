@@ -22,10 +22,16 @@ var is_perfect_dash: bool = false
 
 var hit_enemies : Array = [] #Enemies hit by the current dash
 
+signal health_changed(health: float, max_health: float)
+var max_health : float = 100
+var health : float = 100
+
 signal xp_changed(xp: float, xp_to_level: float, level: int)
+signal leveled_up(level: int)
 var level : int = 1
 var xp : float = 0
 var xp_to_level : float = 10 #XP needed for the next level
+var upgrades : Array[Upgrade] = [] #Abilities picked so far
 
 func _physics_process(_delta: float) -> void:
 	if is_charging == true: #Charge state
@@ -98,4 +104,8 @@ func gain_xp(amount: float) -> void:
 func level_up() -> void:
 	level += 1
 	xp_to_level = round(xp_to_level * 1.5) #Each level needs more XP
-	#TODO: level up rewards
+	leveled_up.emit(level)
+
+func add_upgrade(upgrade: Upgrade) -> void:
+	upgrades.append(upgrade)
+	upgrade.apply(self)

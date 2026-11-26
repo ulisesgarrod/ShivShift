@@ -1,20 +1,68 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/xp_orb.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/sprites/xp_orb.svg" id="2_tex"]
+[ext_resource type="Texture2D" path="res://assets/particles/circle_05.png" id="2_core"]
+[ext_resource type="Texture2D" path="res://assets/particles/star_06.png" id="4_twinkle"]
+[ext_resource type="Texture2D" path="res://assets/particles/star_04.png" id="5_sparkle"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_orb"]
-radius = 6.0
+[sub_resource type="CircleShape2D" id="CircleShape2D_magnet"]
+radius = 50.0
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_add"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_sparkle"]
+offsets = PackedFloat32Array(0, 0.3, 1)
+colors = PackedColorArray(0.6, 1, 0.85, 0, 0.6, 1, 0.85, 1, 0.2, 0.9, 0.6, 0)
 
 [node name="XPOrb" type="Area2D"]
 collision_layer = 0
 collision_mask = 1
 script = ExtResource("1_script")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
-texture = ExtResource("2_tex")
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Glow" type="Sprite2D" parent="Visual"]
+modulate = Color(0.2, 0.9, 0.6, 0.6)
+material = SubResource("CanvasItemMaterial_add")
+scale = Vector2(0.075, 0.075)
+texture = ExtResource("2_core")
+
+[node name="Core" type="Sprite2D" parent="Visual"]
+modulate = Color(0.15, 0.85, 0.55, 1)
+scale = Vector2(0.036, 0.036)
+texture = ExtResource("2_core")
+
+[node name="CoreHighlight" type="Sprite2D" parent="Visual"]
+modulate = Color(0.85, 1, 0.95, 0.9)
+material = SubResource("CanvasItemMaterial_add")
+scale = Vector2(0.016, 0.016)
+texture = ExtResource("2_core")
+
+[node name="Twinkle" type="Sprite2D" parent="Visual"]
+modulate = Color(0.75, 1, 0.9, 0.7)
+material = SubResource("CanvasItemMaterial_add")
+scale = Vector2(0.03, 0.03)
+texture = ExtResource("4_twinkle")
+
+[node name="Sparkles" type="CPUParticles2D" parent="Visual"]
+material = SubResource("CanvasItemMaterial_add")
+amount = 3
+lifetime = 0.9
+preprocess = 0.9
+texture = ExtResource("5_sparkle")
+emission_shape = 1
+emission_sphere_radius = 6.0
+direction = Vector2(0, -1)
+spread = 30.0
+gravity = Vector2(0, -10)
+initial_velocity_min = 4.0
+initial_velocity_max = 10.0
+scale_amount_min = 0.012
+scale_amount_max = 0.02
+color_ramp = SubResource("Gradient_sparkle")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-shape = SubResource("CircleShape2D_orb")
+shape = SubResource("CircleShape2D_magnet")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

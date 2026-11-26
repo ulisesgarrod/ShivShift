@@ -5,8 +5,15 @@ extends CanvasLayer
 
 
 func _ready() -> void:
+	player.health_changed.connect(_on_player_health_changed)
 	player.xp_changed.connect(_on_player_xp_changed)
+	_on_player_health_changed(player.health, player.max_health)
 	_on_player_xp_changed(player.xp, player.xp_to_level, player.level)
+
+
+func _on_player_health_changed(health: float, max_health: float) -> void:
+	%HealthBar.max_value = max_health
+	%HealthBar.value = health
 
 
 func _on_player_xp_changed(xp: float, xp_to_level: float, _level: int) -> void:

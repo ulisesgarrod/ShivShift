@@ -3,7 +3,7 @@ extends CharacterBody2D
 
 @export var player_reference : CharacterBody2D
 @export var type : Enemy
-@export var health : float = 4
+@export var health : float = 1
 @export var xp_orb : PackedScene = preload("res://scenes/xp_orb.tscn")
 var direction : Vector2
 var speed : float = 100
