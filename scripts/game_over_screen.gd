@@ -34,7 +34,7 @@ func _on_player_died() -> void:
 		["Level reached", player.level, format_int],
 		["XP collected", player.total_xp, format_int],
 		["Enemies killed", player.enemies_killed, format_int],
-		["Perfect dashes", player.perfect_dashes, format_int],
+		["Perfect dashes", 100.0 * player.perfect_dashes / maxi(player.total_dashes, 1), format_percent],
 	]
 	#Every row is built hidden first, so the panel already has its final size
 	var value_labels : Array[Label] = []
@@ -117,6 +117,10 @@ func format_time(seconds: float) -> String:
 
 func format_int(value: float) -> String:
 	return str(int(round(value)))
+
+
+func format_percent(value: float) -> String:
+	return "%d%%" % roundi(value)
 
 
 func _on_retry_button_pressed() -> void:

@@ -35,17 +35,18 @@ func spawn(pos: Vector2):
 	get_tree().current_scene.add_child(enemy_instance)
 
 func pick_enemy_type() -> Enemy:
-	if enemy_types.is_empty():
+	var available = enemy_types.filter(func(t): return minute >= t.min_minute)
+	if available.is_empty():
 		return null
 	var total = 0.0
-	for enemy_type in enemy_types:
+	for enemy_type in available:
 		total += enemy_type.spawn_weight
 	var roll = randf() * total
-	for enemy_type in enemy_types:
+	for enemy_type in available:
 		roll -= enemy_type.spawn_weight
 		if roll <= 0:
 			return enemy_type
-	return enemy_types.back()
+	return available.back()
 
 
 func get_random_position() -> Vector2:

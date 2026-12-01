@@ -28,6 +28,9 @@ func _ready() -> void:
 		contact_damage = type.damage
 		sheet_column = type.sheet_column
 		knockback_scale = type.knockback_scale
+		$Sprite2D.self_modulate = type.tint #self_modulate, so the white hit flash on modulate still works
+		$Sprite2D.scale *= type.size
+		$CollisionShape2D.scale *= type.size
 	else:
 		sheet_column = 6
 	walk_time = randf() * WALK_CYCLE.size()

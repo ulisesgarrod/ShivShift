@@ -24,6 +24,8 @@ var players : Array[AudioStreamPlayer] = []
 var last_played : Dictionary = {} #Sound name -> time it last started
 var music : AudioStreamPlayer
 var muted : bool = false
+var volume : float = 1.0 #Master volume 0-1, set from the pause menu and saved between sessions
+const SETTINGS_FILE = "user://settings.cfg"
 
 
 func _ready() -> void:
@@ -36,6 +38,9 @@ func _ready() -> void:
 		players.append(player)
 	music = AudioStreamPlayer.new()
 	add_child(music)
+	var settings = ConfigFile.new()
+	settings.load(SETTINGS_FILE) #Missing on the first run, then the default stays
+	set_volume(settings.get_value("audio", "volume", 1.0), false)
 
 
 func play(sound: String, pitch_variation: float = 0.08) -> void:
@@ -86,4 +91,14 @@ func stop_music(fade_time: float = 0.6) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_M:
 		muted = not muted
-		AudioServer.set_bus_mute(AudioServer.get_bus_index("Master"), muted)
+		set_volume(volume, false)
+
+
+func set_volume(value: float, save: bool = true) -> void:
+	volume = value
+	AudioServer.set_bus_volume_db(0, linear_to_db(value))
+	AudioServer.set_bus_mute(0, muted or value <= 0)
+	if save:
+		var settings = ConfigFile.new()
+		settings.set_value("audio", "volume", value)
+		settings.save(SETTINGS_FILE)

@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://scenes/map.tscn" id="10_map"]
 [ext_resource type="PackedScene" path="res://scenes/level_up_screen.tscn" id="4_lvlup"]
 [ext_resource type="PackedScene" path="res://scenes/game_over_screen.tscn" id="21_game_over"]
+[ext_resource type="PackedScene" path="res://scenes/pause_menu.tscn" id="26_pause"]
 [ext_resource type="Script" path="res://scripts/upgrade.gd" id="5_upgrade"]
 [ext_resource type="Resource" path="res://resources/upgrades/fire_trail.tres" id="6_fire"]
 [ext_resource type="Resource" path="res://resources/upgrades/fire_intensity.tres" id="7_fire_intensity"]
@@ -25,6 +26,7 @@
 [ext_resource type="Script" path="res://scripts/EnemyType.gd" id="13_enemy_type"]
 [ext_resource type="Resource" path="res://resources/enemies/officer.tres" id="14_officer"]
 [ext_resource type="Resource" path="res://resources/enemies/heavy_officer.tres" id="15_heavy_officer"]
+[ext_resource type="Resource" path="res://resources/enemies/rookie.tres" id="27_rookie"]
 
 [node name="escena" type="Node2D" unique_id=96645501]
 y_sort_enabled = true
@@ -40,7 +42,7 @@ y_sort_enabled = true
 [node name="EnemySpawner" parent="." unique_id=1826577877 node_paths=PackedStringArray("player") instance=ExtResource("1_ji8w1")]
 position = Vector2(1101, -9)
 player = NodePath("../Player")
-enemy_types = Array[ExtResource("13_enemy_type")]([ExtResource("14_officer"), ExtResource("15_heavy_officer")])
+enemy_types = Array[ExtResource("13_enemy_type")]([ExtResource("14_officer"), ExtResource("15_heavy_officer"), ExtResource("27_rookie")])
 
 [node name="Player" parent="." unique_id=1041187817 instance=ExtResource("1_aa26p")]
 position = Vector2(623, 299)
@@ -54,3 +56,5 @@ upgrade_pool = Array[ExtResource("5_upgrade")]([ExtResource("6_fire"), ExtResour
 
 [node name="GameOverScreen" parent="." node_paths=PackedStringArray("player") instance=ExtResource("21_game_over")]
 player = NodePath("../Player")
+
+[node name="PauseMenu" parent="." instance=ExtResource("26_pause")]

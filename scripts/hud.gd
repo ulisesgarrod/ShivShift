@@ -2,6 +2,7 @@ extends CanvasLayer
 
 
 @export var player : CharacterBody2D
+@export var hint_time : float = 8 #Seconds the controls hint stays before fading
 
 
 func _ready() -> void:
@@ -10,6 +11,11 @@ func _ready() -> void:
 	player.xp_changed.connect(_on_player_xp_changed)
 	_on_player_health_changed(player.health, player.max_health)
 	_on_player_xp_changed(player.xp, player.xp_to_level, player.level)
+	#Controls hint at the start of every run, then it fades out
+	var fade = create_tween()
+	fade.tween_interval(hint_time)
+	fade.tween_property(%ControlsHint, "modulate:a", 0.0, 1.0)
+	fade.tween_callback(%ControlsHint.hide)
 
 
 func _on_player_health_changed(health: float, max_health: float) -> void:

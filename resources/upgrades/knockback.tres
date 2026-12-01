@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_script")
 name = "Shoulder Charge"
-description = "Your dash knocks enemies back."
+description = "Your dash knocks enemies further back."
 icon = ExtResource("2_icon")
 max_level = 3
 strength = 300.0

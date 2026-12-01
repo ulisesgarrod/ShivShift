@@ -11,7 +11,8 @@ var dash_timer : float = 0.0
 var base_dash_damage : float = 1
 var dash_damage : float = 1
 var perfect_dash_bonus: float = 2
-var knockback : float = 0 #Push given to enemies hit by the dash (0 = none, unlocked by an upgrade)
+var knockback : float = 400 #Push given to enemies hit by the dash, Shoulder Charge raises it
+var dash_recovery : float = 0.25 #Invulnerability after a dash ends, so a surviving enemy can't hit you right away
 
 var is_charging = false
 var charge_duration : float = 0.5
@@ -52,6 +53,7 @@ var time_alive : float = 0
 var total_xp : float = 0
 var enemies_killed : int = 0
 var perfect_dashes : int = 0
+var total_dashes : int = 0
 
 func _physics_process(_delta: float) -> void:
 	if is_dead:
@@ -78,6 +80,7 @@ func _physics_process(_delta: float) -> void:
 		deal_dash_damage()
 		if (dash_timer) <= 0:
 			is_dashing = false
+			hurt_timer = maxf(hurt_timer, dash_recovery)
 			if is_perfect_dash:
 				perfect_dash_finished.emit()
 			is_perfect_dash = false 
@@ -103,6 +106,7 @@ func execute_dash(timer: float) -> void:
 	charge_load = clampf(timer / charge_duration, 0.0, 1.0) #Turning the charged time into a value between 0 and 1
 	dash_timer = dash_duration * maxf(charge_load, 0.3) #Max between charge_load and the minimun duration
 	is_perfect_dash = charge_load >= perfect_charge_min && charge_load <= perfect_charge_max 
+	total_dashes += 1
 	if is_perfect_dash:
 		perfect_dashes += 1
 		dash_damage = perfect_dash_bonus*base_dash_damage
@@ -149,6 +153,8 @@ func take_contact_damage(delta: float) -> void:
 		return
 	var strongest : float = 0
 	for body in $Hurtbox.get_overlapping_bodies():
+		if is_dashing and body in hit_enemies:
+			continue #The dash goes through the enemy it hits, that one can't hurt you mid-dash
 		if "contact_damage" in body:
 			strongest = maxf(strongest, body.contact_damage)
 	if strongest > 0:
