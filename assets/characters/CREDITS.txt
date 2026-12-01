@@ -1,0 +1,11 @@
+Modern Fantasy JRPG Character Sprites by spriter-theo
+https://spriter-theo.itch.io/modern-fantasy-jrpg-character-sprites
+
+Sheet layout: 12 columns x 4 rows of 24x32 frames.
+Each character is 3 columns (walk frames) wide.
+Rows: up, left, down, right.
+Columns 0-2 scary alien, 3-5 cute alien, 6-8 female police officer, 9-11 male police officer.
+
+License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+Attribution is REQUIRED: credit "spriter-theo" in the game credits.

@@ -32,6 +32,8 @@ func show_options() -> void:
 		button.custom_minimum_size = Vector2(220, 160)
 		button.text = upgrade.name + "\n\n" + upgrade.get_card_text(player)
 		button.icon = upgrade.icon
+		button.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP #Icon on top, text below
+		button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		button.pressed.connect(_on_upgrade_chosen.bind(upgrade))
 		%Options.add_child(button)

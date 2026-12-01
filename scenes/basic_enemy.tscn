@@ -1,17 +1,24 @@
 [gd_scene format=3 uid="uid://btw4thphoidaw"]
 
 [ext_resource type="Script" uid="uid://uh25txuemlps" path="res://scripts/basic_enemy.gd" id="1_3i4hm"]
-[ext_resource type="Texture2D" path="res://assets/sprites/basic_enemy.svg" id="2_tex"]
+[ext_resource type="Texture2D" path="res://assets/characters/jrpg_characters.png" id="2_tex"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7otec"]
+size = Vector2(14, 20)
 
 [node name="BasicEnemy" type="CharacterBody2D" unique_id=924022711]
 collision_layer = 2
+collision_mask = 5
 motion_mode = 1
 script = ExtResource("1_3i4hm")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=936855003]
+texture_filter = 1
 texture = ExtResource("2_tex")
+offset = Vector2(0, -4)
+hframes = 12
+vframes = 4
+frame = 31
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=25930006]
 shape = SubResource("RectangleShape2D_7otec")

@@ -1,0 +1,6 @@
+Bars and Buttons - Pixel art UI/GUI by kingocat
+https://kingocat.itch.io/bars-and-buttons
+
+License: can be edited and used in all types of games, but can not be resold.
+
+Pieces cut from Bars.png and scaled x3 (nearest): health/xp frames and fills, dark panel.

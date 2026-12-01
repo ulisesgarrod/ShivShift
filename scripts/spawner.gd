@@ -2,6 +2,7 @@ extends Node2D
 
 @export var player : CharacterBody2D
 @export var enemy : PackedScene
+@export var enemy_types : Array[Enemy] = [] #Each spawned enemy picks one, weighted by spawn_weight
 
 @export var distance : float = 700 #Just outside the screen, now that the camera follows the player
 @export var spawn_interval : int = 1
@@ -29,8 +30,23 @@ func spawn(pos: Vector2):
 
 	enemy_instance.position = pos
 	enemy_instance.player_reference = player
+	enemy_instance.type = pick_enemy_type()
 
 	get_tree().current_scene.add_child(enemy_instance)
+
+func pick_enemy_type() -> Enemy:
+	if enemy_types.is_empty():
+		return null
+	var total = 0.0
+	for enemy_type in enemy_types:
+		total += enemy_type.spawn_weight
+	var roll = randf() * total
+	for enemy_type in enemy_types:
+		roll -= enemy_type.spawn_weight
+		if roll <= 0:
+			return enemy_type
+	return enemy_types.back()
+
 
 func get_random_position() -> Vector2:
 	return player.position + distance * Vector2.RIGHT.rotated(randf_range(0, 2 * PI ))

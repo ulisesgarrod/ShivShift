@@ -12,15 +12,26 @@
 [ext_resource type="Resource" path="res://resources/upgrades/fire_inferno.tres" id="9_fire_inferno"]
 [ext_resource type="Resource" path="res://resources/upgrades/damage_up.tres" id="11_damage_up"]
 [ext_resource type="Resource" path="res://resources/upgrades/speed_up.tres" id="12_speed_up"]
+[ext_resource type="Resource" path="res://resources/upgrades/knockback.tres" id="16_knockback"]
+[ext_resource type="Script" path="res://scripts/EnemyType.gd" id="13_enemy_type"]
+[ext_resource type="Resource" path="res://resources/enemies/officer.tres" id="14_officer"]
+[ext_resource type="Resource" path="res://resources/enemies/heavy_officer.tres" id="15_heavy_officer"]
 
 [node name="escena" type="Node2D" unique_id=96645501]
+y_sort_enabled = true
 
-[node name="Map" parent="." node_paths=PackedStringArray("target") instance=ExtResource("10_map")]
+[node name="Map" parent="." node_paths=PackedStringArray("target", "props_parent") instance=ExtResource("10_map")]
 target = NodePath("../Player")
+props_parent = NodePath("../Props")
+
+[node name="Props" type="Node2D" parent="."]
+texture_filter = 1
+y_sort_enabled = true
 
 [node name="EnemySpawner" parent="." unique_id=1826577877 node_paths=PackedStringArray("player") instance=ExtResource("1_ji8w1")]
 position = Vector2(1101, -9)
 player = NodePath("../Player")
+enemy_types = Array[ExtResource("13_enemy_type")]([ExtResource("14_officer"), ExtResource("15_heavy_officer")])
 
 [node name="Player" parent="." unique_id=1041187817 instance=ExtResource("1_aa26p")]
 position = Vector2(623, 299)
@@ -30,4 +41,4 @@ player = NodePath("../Player")
 
 [node name="LevelUpScreen" parent="." node_paths=PackedStringArray("player") instance=ExtResource("4_lvlup")]
 player = NodePath("../Player")
-upgrade_pool = Array[ExtResource("5_upgrade")]([ExtResource("6_fire"), ExtResource("7_fire_intensity"), ExtResource("8_fire_longevity"), ExtResource("9_fire_inferno"), ExtResource("11_damage_up"), ExtResource("12_speed_up")])
+upgrade_pool = Array[ExtResource("5_upgrade")]([ExtResource("6_fire"), ExtResource("7_fire_intensity"), ExtResource("8_fire_longevity"), ExtResource("9_fire_inferno"), ExtResource("11_damage_up"), ExtResource("12_speed_up"), ExtResource("16_knockback")])

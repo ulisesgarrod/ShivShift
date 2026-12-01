@@ -11,6 +11,7 @@ var dash_timer : float = 0.0
 var base_dash_damage : float = 1
 var dash_damage : float = 1
 var perfect_dash_bonus: float = 2
+var knockback : float = 0 #Push given to enemies hit by the dash (0 = none, unlocked by an upgrade)
 
 var is_charging = false
 var charge_duration : float = 0.5
@@ -85,14 +86,19 @@ func deal_dash_damage() -> void:
 		if body.has_method("take_damage") and body not in hit_enemies:
 			hit_enemies.append(body)
 			body.take_damage(dash_damage)
+			if knockback > 0 and body.has_method("apply_knockback"):
+				var away = (body.global_position - global_position).normalized()
+				#Perfect dashes push twice as hard
+				body.apply_knockback(away * knockback * (2.0 if is_perfect_dash else 1.0))
 
 func update_charge_bar() -> void:
 	charge_load = clampf(charge_timer / charge_duration, 0.0, 1.0)
 	$ChargeBar.value = charge_load
+	#Only the fill turns green, so the sword frame stays readable
 	if charge_load >= perfect_charge_min and charge_load <= perfect_charge_max:
-		$ChargeBar.modulate = Color.GREEN
+		$ChargeBar.tint_progress = Color(0.5, 1.6, 0.5)
 	else:
-		$ChargeBar.modulate = Color.WHITE
+		$ChargeBar.tint_progress = Color.WHITE
 
 func gain_xp(amount: float) -> void:
 	xp += amount

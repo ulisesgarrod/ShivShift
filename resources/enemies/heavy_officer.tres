@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/EnemyType.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+name = "Heavy Officer"
+health = 3.0
+damage = 2.0
+speed = 65.0
+xp_value = 3.0
+sheet_column = 9
+spawn_weight = 0.25
+knockback_scale = 0.5

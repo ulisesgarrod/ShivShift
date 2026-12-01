@@ -1,0 +1,8 @@
+Free Base 4-Direction Male Character Pixel Art by CraftPix.net
+https://free-game-assets.itch.io/free-base-4-direction-male-character-pixel-art
+License: https://craftpix.net/file-licenses/
+(free for personal and commercial games, do not resell or redistribute the assets themselves)
+
+Built from the "Sword" animations: all layers stacked, body painted as an orange jumpsuit.
+Each sheet: 64x64 frames, 4 rows (down, left, right, up).
+idle 12 frames, run 8, walk 6, dash (run attack) 8, hurt 5, death 7.

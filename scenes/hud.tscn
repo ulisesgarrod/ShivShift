@@ -1,118 +1,76 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/hud.gd" id="1_script"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_healthbg"]
-bg_color = Color(0.1, 0.1, 0.1, 0.8)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.5, 0.08, 0.08, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_healthfill"]
-bg_color = Color(0.9, 0.2, 0.2, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xpbg"]
-bg_color = Color(0.1, 0.1, 0.1, 0.8)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.02, 0.37, 0.27, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xpfill"]
-bg_color = Color(0.2, 0.83, 0.6, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
+[ext_resource type="Texture2D" path="res://assets/ui/health_frame.png" id="2_health_frame"]
+[ext_resource type="Texture2D" path="res://assets/ui/health_fill.png" id="3_health_fill"]
+[ext_resource type="Texture2D" path="res://assets/ui/xp_frame.png" id="4_xp_frame"]
+[ext_resource type="Texture2D" path="res://assets/ui/xp_fill.png" id="5_xp_fill"]
 
 [node name="HUD" type="CanvasLayer"]
 script = ExtResource("1_script")
 
-[node name="HealthBar" type="ProgressBar" parent="."]
+[node name="HealthBar" type="TextureProgressBar" parent="."]
 unique_name_in_owner = true
+texture_filter = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 16.0
-offset_top = -176.0
-offset_right = 26.0
-offset_bottom = -16.0
+offset_top = -68.0
+offset_right = 154.0
+offset_bottom = -44.0
 grow_vertical = 0
-theme_override_styles/background = SubResource("StyleBoxFlat_healthbg")
-theme_override_styles/fill = SubResource("StyleBoxFlat_healthfill")
 max_value = 100.0
 value = 100.0
-fill_mode = 3
-show_percentage = false
+texture_under = ExtResource("2_health_frame")
+texture_progress = ExtResource("3_health_fill")
+texture_progress_offset = Vector2(45, 3)
 
-[node name="XPBar" type="ProgressBar" parent="."]
+[node name="XPBar" type="TextureProgressBar" parent="."]
 unique_name_in_owner = true
+texture_filter = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 32.0
-offset_top = -176.0
-offset_right = 42.0
+offset_left = 16.0
+offset_top = -40.0
+offset_right = 154.0
 offset_bottom = -16.0
 grow_vertical = 0
-theme_override_styles/background = SubResource("StyleBoxFlat_xpbg")
-theme_override_styles/fill = SubResource("StyleBoxFlat_xpfill")
 max_value = 10.0
-value = 0.0
-fill_mode = 3
-show_percentage = false
+step = 0.01
+texture_under = ExtResource("4_xp_frame")
+texture_progress = ExtResource("5_xp_fill")
+texture_progress_offset = Vector2(45, 3)
 
 [node name="Divider1" type="ColorRect" parent="XPBar"]
-layout_mode = 1
-anchor_top = 0.2
-anchor_right = 1.0
-anchor_bottom = 0.2
-offset_top = -1.0
-offset_bottom = 1.0
+offset_left = 63.0
+offset_top = 3.0
+offset_right = 66.0
+offset_bottom = 18.0
 mouse_filter = 2
-color = Color(0.02, 0.37, 0.27, 1)
+color = Color(0.09, 0.12, 0.15, 1)
 
 [node name="Divider2" type="ColorRect" parent="XPBar"]
-layout_mode = 1
-anchor_top = 0.4
-anchor_right = 1.0
-anchor_bottom = 0.4
-offset_top = -1.0
-offset_bottom = 1.0
+offset_left = 81.0
+offset_top = 3.0
+offset_right = 84.0
+offset_bottom = 18.0
 mouse_filter = 2
-color = Color(0.02, 0.37, 0.27, 1)
+color = Color(0.09, 0.12, 0.15, 1)
 
 [node name="Divider3" type="ColorRect" parent="XPBar"]
-layout_mode = 1
-anchor_top = 0.6
-anchor_right = 1.0
-anchor_bottom = 0.6
-offset_top = -1.0
-offset_bottom = 1.0
+offset_left = 96.0
+offset_top = 3.0
+offset_right = 99.0
+offset_bottom = 18.0
 mouse_filter = 2
-color = Color(0.02, 0.37, 0.27, 1)
+color = Color(0.09, 0.12, 0.15, 1)
 
 [node name="Divider4" type="ColorRect" parent="XPBar"]
-layout_mode = 1
-anchor_top = 0.8
-anchor_right = 1.0
-anchor_bottom = 0.8
-offset_top = -1.0
-offset_bottom = 1.0
+offset_left = 114.0
+offset_top = 3.0
+offset_right = 117.0
+offset_bottom = 18.0
 mouse_filter = 2
-color = Color(0.02, 0.37, 0.27, 1)
+color = Color(0.09, 0.12, 0.15, 1)
