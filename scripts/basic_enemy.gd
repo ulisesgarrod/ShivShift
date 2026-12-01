@@ -7,6 +7,7 @@ extends CharacterBody2D
 @export var xp_orb : PackedScene = preload("res://scenes/xp_orb.tscn")
 var direction : Vector2
 var speed : float = 100
+var contact_damage : float = 10 #Damage dealt to the player on touch
 var knockback_scale : float = 1
 var knockback_velocity : Vector2 #Push from hits, fades out over time
 @export var knockback_decay : float = 10 #How fast the push fades, the enemy slides force/decay pixels
@@ -19,10 +20,12 @@ var walk_time : float
 
 
 func _ready() -> void:
+	add_to_group("enemies") #So abilities can find every enemy
 	#If an EnemyType is assigned, its stats and look come from it
 	if type:
 		health = type.health
 		speed = type.speed
+		contact_damage = type.damage
 		sheet_column = type.sheet_column
 		knockback_scale = type.knockback_scale
 	else:
@@ -55,7 +58,10 @@ func animate(delta: float, facing: Vector2) -> void:
 	$Sprite2D.frame = row * $Sprite2D.hframes + sheet_column + step
 
 
-func take_damage(amount : float) -> void:
+func take_damage(amount : float, big_hit : bool = false) -> void:
+	if is_queued_for_deletion():
+		return
+	DamageNumber.spawn(global_position, amount, big_hit)
 	health -= amount
 	if health <= 0:
 		die()
@@ -71,6 +77,12 @@ func apply_knockback(force: Vector2) -> void:
 
 
 func die() -> void:
+	if is_queued_for_deletion():
+		return #Already dead (hit twice in the same frame)
+	if player_reference:
+		player_reference.register_kill()
+	Audio.play("enemy_death")
+	DeathBurst.spawn(global_position + Vector2(0, -8), Color(0.45, 0.6, 1.0)) #Police blue
 	#Drop an XP orb where the enemy died
 	var orb = xp_orb.instantiate()
 	if type:

@@ -7,6 +7,7 @@ const ANIMATIONS = {
 	"idle": {"texture": preload("res://assets/characters/prisoner/idle.png"), "frames": 12, "fps": 8.0},
 	"run": {"texture": preload("res://assets/characters/prisoner/run.png"), "frames": 8, "fps": 12.0},
 	"dash": {"texture": preload("res://assets/characters/prisoner/dash.png"), "frames": 8, "fps": 0.0},
+	"death": {"texture": preload("res://assets/characters/prisoner/death.png"), "frames": 7, "fps": 10.0},
 }
 const WINDUP_FRAMES = 3 #First dash frames are the wind up, shown while charging
 enum Facing { DOWN, LEFT, RIGHT, UP }
@@ -20,6 +21,12 @@ var dash_total : float = 0 #Length of the current dash, to spread the swing over
 
 
 func _process(delta: float) -> void:
+	if player.is_dead:
+		#Plays once and stays on the last frame
+		play("death")
+		anim_time += delta * ANIMATIONS.death.fps
+		show_frame(mini(int(anim_time), ANIMATIONS.death.frames - 1))
+		return
 	if player.is_dashing:
 		if current != "dash" or dash_total == 0:
 			dash_total = maxf(player.dash_timer, 0.01)

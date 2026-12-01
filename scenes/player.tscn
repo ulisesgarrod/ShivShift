@@ -3,14 +3,18 @@
 [ext_resource type="Script" uid="uid://b1fvbqsnqg7q0" path="res://scripts/player.gd" id="1_3vyb7"]
 [ext_resource type="Texture2D" path="res://assets/characters/prisoner/idle.png" id="2_tex"]
 [ext_resource type="Script" path="res://scripts/player_skin.gd" id="5_skin"]
+[ext_resource type="Script" path="res://scripts/camera_shake.gd" id="6_camera"]
 [ext_resource type="Texture2D" path="res://assets/ui/charge_frame.png" id="3_charge_frame"]
 [ext_resource type="Texture2D" path="res://assets/ui/charge_fill.png" id="4_charge_fill"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7otec"]
-size = Vector2(12, 16)
+size = Vector2(18, 24)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dash"]
-size = Vector2(30, 30)
+size = Vector2(45, 45)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
+size = Vector2(26, 32)
 
 
 [node name="Player" type="CharacterBody2D" unique_id=1041187817]
@@ -21,6 +25,7 @@ script = ExtResource("1_3vyb7")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=725777135]
 texture_filter = 1
 texture = ExtResource("2_tex")
+scale = Vector2(1.5, 1.5)
 offset = Vector2(0, -4)
 hframes = 12
 vframes = 4
@@ -36,14 +41,21 @@ collision_mask = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DashHitbox" unique_id=802746319]
 shape = SubResource("RectangleShape2D_dash")
 
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("RectangleShape2D_hurt")
+
 [node name="ChargeBar" type="TextureProgressBar" parent="." unique_id=302426614]
 visible = false
 z_index = 1
 texture_filter = 1
 offset_left = -23.0
-offset_top = -24.0
+offset_top = -38.0
 offset_right = 23.0
-offset_bottom = -16.0
+offset_bottom = -30.0
 mouse_filter = 2
 max_value = 1.0
 step = 0.001
@@ -62,3 +74,4 @@ color = Color(0.55, 1, 0.45, 0.35)
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1188440211]
 position_smoothing_enabled = true
 position_smoothing_speed = 8.0
+script = ExtResource("6_camera")

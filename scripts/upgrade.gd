@@ -20,6 +20,17 @@ func get_level(player: CharacterBody2D) -> int:
 	return player.upgrades.count(self)
 
 
+#Level tag shown on the card: "NEW", "Lv 1 -> 2 (max 4)" or "Lv 3 -> 4" when it has no limit
+func get_level_text(player: CharacterBody2D) -> String:
+	var level = get_level(player)
+	if level == 0:
+		return "NEW"
+	var text = "Lv %d -> %d" % [level, level + 1]
+	if max_level > 0:
+		text += "  (max %d)" % max_level
+	return text
+
+
 #Whether it can be offered right now
 func is_available(player: CharacterBody2D) -> bool:
 	if max_level > 0 and get_level(player) >= max_level:

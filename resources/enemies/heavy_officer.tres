@@ -6,7 +6,7 @@
 script = ExtResource("1_script")
 name = "Heavy Officer"
 health = 3.0
-damage = 2.0
+damage = 20.0
 speed = 65.0
 xp_value = 3.0
 sheet_column = 9

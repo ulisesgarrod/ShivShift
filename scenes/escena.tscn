@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="3_hud"]
 [ext_resource type="PackedScene" path="res://scenes/map.tscn" id="10_map"]
 [ext_resource type="PackedScene" path="res://scenes/level_up_screen.tscn" id="4_lvlup"]
+[ext_resource type="PackedScene" path="res://scenes/game_over_screen.tscn" id="21_game_over"]
 [ext_resource type="Script" path="res://scripts/upgrade.gd" id="5_upgrade"]
 [ext_resource type="Resource" path="res://resources/upgrades/fire_trail.tres" id="6_fire"]
 [ext_resource type="Resource" path="res://resources/upgrades/fire_intensity.tres" id="7_fire_intensity"]
@@ -13,6 +14,14 @@
 [ext_resource type="Resource" path="res://resources/upgrades/damage_up.tres" id="11_damage_up"]
 [ext_resource type="Resource" path="res://resources/upgrades/speed_up.tres" id="12_speed_up"]
 [ext_resource type="Resource" path="res://resources/upgrades/knockback.tres" id="16_knockback"]
+[ext_resource type="Resource" path="res://resources/upgrades/untouchable.tres" id="17_untouchable"]
+[ext_resource type="Resource" path="res://resources/upgrades/charge_move.tres" id="18_charge_move"]
+[ext_resource type="Resource" path="res://resources/upgrades/thick_skin.tres" id="19_thick_skin"]
+[ext_resource type="Resource" path="res://resources/upgrades/regeneration.tres" id="20_regeneration"]
+[ext_resource type="Resource" path="res://resources/upgrades/clean_strike.tres" id="22_clean_strike"]
+[ext_resource type="Resource" path="res://resources/upgrades/shiv_throw.tres" id="23_shiv_throw"]
+[ext_resource type="Resource" path="res://resources/upgrades/shockwave.tres" id="24_shockwave"]
+[ext_resource type="Resource" path="res://resources/upgrades/bloodthirst.tres" id="25_bloodthirst"]
 [ext_resource type="Script" path="res://scripts/EnemyType.gd" id="13_enemy_type"]
 [ext_resource type="Resource" path="res://resources/enemies/officer.tres" id="14_officer"]
 [ext_resource type="Resource" path="res://resources/enemies/heavy_officer.tres" id="15_heavy_officer"]
@@ -41,4 +50,7 @@ player = NodePath("../Player")
 
 [node name="LevelUpScreen" parent="." node_paths=PackedStringArray("player") instance=ExtResource("4_lvlup")]
 player = NodePath("../Player")
-upgrade_pool = Array[ExtResource("5_upgrade")]([ExtResource("6_fire"), ExtResource("7_fire_intensity"), ExtResource("8_fire_longevity"), ExtResource("9_fire_inferno"), ExtResource("11_damage_up"), ExtResource("12_speed_up"), ExtResource("16_knockback")])
+upgrade_pool = Array[ExtResource("5_upgrade")]([ExtResource("6_fire"), ExtResource("7_fire_intensity"), ExtResource("8_fire_longevity"), ExtResource("9_fire_inferno"), ExtResource("11_damage_up"), ExtResource("12_speed_up"), ExtResource("16_knockback"), ExtResource("17_untouchable"), ExtResource("18_charge_move"), ExtResource("19_thick_skin"), ExtResource("20_regeneration"), ExtResource("22_clean_strike"), ExtResource("23_shiv_throw"), ExtResource("24_shockwave"), ExtResource("25_bloodthirst")])
+
+[node name="GameOverScreen" parent="." node_paths=PackedStringArray("player") instance=ExtResource("21_game_over")]
+player = NodePath("../Player")

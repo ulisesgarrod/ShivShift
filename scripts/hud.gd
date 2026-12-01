@@ -5,6 +5,7 @@ extends CanvasLayer
 
 
 func _ready() -> void:
+	Audio.play_music(Audio.MUSIC_GAME) #The HUD is only in the game scene, so the game music starts here
 	player.health_changed.connect(_on_player_health_changed)
 	player.xp_changed.connect(_on_player_xp_changed)
 	_on_player_health_changed(player.health, player.max_health)

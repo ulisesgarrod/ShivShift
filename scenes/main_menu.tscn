@@ -1,0 +1,158 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/main_menu.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/panel.png" id="2_panel"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_panel"]
+texture = ExtResource("2_panel")
+texture_margin_left = 9.0
+texture_margin_top = 9.0
+texture_margin_right = 9.0
+texture_margin_bottom = 9.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+content_margin_left = 24.0
+content_margin_top = 16.0
+content_margin_right = 24.0
+content_margin_bottom = 24.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_button"]
+texture = ExtResource("2_panel")
+texture_margin_left = 9.0
+texture_margin_top = 9.0
+texture_margin_right = 9.0
+texture_margin_bottom = 9.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+modulate_color = Color(1.35, 1.35, 1.35, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_button_hover"]
+texture = ExtResource("2_panel")
+texture_margin_left = 9.0
+texture_margin_top = 9.0
+texture_margin_right = 9.0
+texture_margin_bottom = 9.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+modulate_color = Color(1.4, 2.4, 1.5, 1)
+
+[sub_resource type="Theme" id="Theme_menu"]
+Button/colors/font_hover_color = Color(0.85, 1, 0.6, 1)
+Button/colors/font_focus_color = Color(0.85, 1, 0.6, 1)
+Button/font_sizes/font_size = 24
+Button/styles/normal = SubResource("StyleBoxTexture_button")
+Button/styles/hover = SubResource("StyleBoxTexture_button_hover")
+Button/styles/focus = SubResource("StyleBoxTexture_button_hover")
+Button/styles/pressed = SubResource("StyleBoxTexture_button_hover")
+PanelContainer/styles/panel = SubResource("StyleBoxTexture_panel")
+RichTextLabel/font_sizes/normal_font_size = 16
+
+[node name="MainMenu" type="Control"]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_menu")
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.08, 0.09, 0.07, 1)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Center"]
+layout_mode = 2
+theme_override_constants/separation = 32
+alignment = 1
+
+[node name="Title" type="Label" parent="Center/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 1, 0.6, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 72
+text = "SHIVSHIFT"
+horizontal_alignment = 1
+
+[node name="Hint" type="Label" parent="Center/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.7, 0.65, 1)
+theme_override_font_sizes/font_size = 16
+text = "WASD to move  ·  Hold SHIFT to charge, release to dash"
+horizontal_alignment = 1
+
+[node name="MainButtons" type="VBoxContainer" parent="Center/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 12
+
+[node name="PlayButton" type="Button" parent="Center/VBox/MainButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 56)
+layout_mode = 2
+text = "Play"
+
+[node name="CreditsButton" type="Button" parent="Center/VBox/MainButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 56)
+layout_mode = 2
+text = "Credits"
+
+[node name="Credits" type="PanelContainer" parent="Center/VBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="Center/VBox/Credits"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="CreditsTitle" type="Label" parent="Center/VBox/Credits/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 1, 0.6, 1)
+theme_override_font_sizes/font_size = 28
+text = "CREDITS"
+horizontal_alignment = 1
+
+[node name="CreditsText" type="RichTextLabel" parent="Center/VBox/Credits/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(600, 340)
+layout_mode = 2
+bbcode_enabled = true
+scroll_active = true
+
+[node name="BackButton" type="Button" parent="Center/VBox/Credits/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Back"
+
+[connection signal="pressed" from="Center/VBox/MainButtons/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="Center/VBox/MainButtons/CreditsButton" to="." method="_on_credits_button_pressed"]
+[connection signal="meta_clicked" from="Center/VBox/Credits/VBox/CreditsText" to="." method="_on_credits_text_meta_clicked"]
+[connection signal="pressed" from="Center/VBox/Credits/VBox/BackButton" to="." method="_on_back_button_pressed"]

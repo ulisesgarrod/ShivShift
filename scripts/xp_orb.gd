@@ -35,6 +35,7 @@ func _physics_process(delta: float) -> void:
 	global_position = global_position.move_toward(target.global_position, fly_speed * delta)
 	if global_position.distance_to(target.global_position) <= pickup_distance:
 		target.gain_xp(xp_value)
+		Audio.play("xp", 0.15)
 		queue_free()
 
 

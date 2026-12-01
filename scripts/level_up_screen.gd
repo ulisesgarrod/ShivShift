@@ -19,6 +19,7 @@ func _on_player_leveled_up(_level: int) -> void:
 		return
 	pending_level_ups += 1
 	if not visible:
+		Audio.play("level_up", 0)
 		show_options()
 
 
@@ -30,7 +31,7 @@ func show_options() -> void:
 	for upgrade in pick_random_upgrades(options_count):
 		var button = Button.new()
 		button.custom_minimum_size = Vector2(220, 160)
-		button.text = upgrade.name + "\n\n" + upgrade.get_card_text(player)
+		button.text = "%s\n[%s]\n\n%s" % [upgrade.name, upgrade.get_level_text(player), upgrade.get_card_text(player)]
 		button.icon = upgrade.icon
 		button.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP #Icon on top, text below
 		button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -75,6 +76,7 @@ func pick_random_upgrades(count: int) -> Array[Upgrade]:
 
 
 func _on_upgrade_chosen(upgrade: Upgrade) -> void:
+	Audio.play("click", 0)
 	player.add_upgrade(upgrade)
 	pending_level_ups -= 1
 	if pending_level_ups > 0 and not get_available().is_empty():

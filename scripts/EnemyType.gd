@@ -4,7 +4,7 @@ class_name Enemy
 @export var name : String
 @export var texture : Texture2D
 @export var health : float
-@export var damage : float
+@export var damage : float = 10 #Damage per touch, the player has 100 health
 @export var speed : float = 100
 @export var xp_value : float = 1 #XP of the orb it drops
 @export var sheet_column : int = 6 #First column of its character in the enemy sprite sheet

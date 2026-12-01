@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/upgrades/stat_upgrade.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/clean_strike.svg" id="2_icon"]
+
+[resource]
+script = ExtResource("1_script")
+name = "Clean Strike"
+description = "Perfect dashes hit even harder."
+icon = ExtResource("2_icon")
+max_level = 5
+stat = "perfect_dash_bonus"
+stat_label = "Perfect dash multiplier"
+percent = 25.0
